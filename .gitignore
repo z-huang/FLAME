@@ -1,0 +1,14 @@
+*.lo
+*.la
+*.lai
+*.o
+*.obj
+.vscode/
+.deps/
+.libs/
+Makefile
+config.h
+config.log
+config.status
+stamp-h1
+libtool
