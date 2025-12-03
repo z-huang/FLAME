@@ -70,6 +70,7 @@ fi
 
 dnl check programs
 AC_PROG_CC()
+AC_PROG_CXX()
 
 AC_OPENMP
 
@@ -1251,6 +1252,7 @@ AC_CONFIG_FILES([Makefile \
 		 libmp3lame/i386/Makefile \
 		 libmp3lame/vector/Makefile \
 		 frontend/Makefile \
+		 benchmark/Makefile \
 		 mpglib/Makefile \
 		 doc/Makefile \
 		 doc/html/Makefile \

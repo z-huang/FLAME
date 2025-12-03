@@ -13,3 +13,7 @@ config.status
 stamp-h1
 libtool
 *.d
+*~
+autom4te.cache/
+*.mp3
+*.wav
