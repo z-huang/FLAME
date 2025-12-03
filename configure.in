@@ -71,6 +71,14 @@ fi
 dnl check programs
 AC_PROG_CC()
 
+AC_OPENMP
+
+if test "x$OPENMP_CFLAGS" != "x"; then
+    CFLAGS="$OPENMP_CFLAGS $CFLAGS"
+    LDFLAGS="$OPENMP_CFLAGS $LDFLAGS"
+    FRONTEND_LDFLAGS="$OPENMP_CFLAGS $FRONTEND_LDFLAGS"
+fi
+
 if test "x${GCC}" = "xyes"; then
 	AC_MSG_CHECKING(compiler)
 	COMPILER_TYPE="`${CC} --version | head -1 | sed -e '1,$s/version.*//g'`"
