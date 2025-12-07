@@ -830,17 +830,17 @@ if test "x$HAVE_GCC" = "xyes" -o "x$HAVE_CLANG" = "xyes"; then
 				;;
 			esac
 	
-			OPTIMIZATION="-O3 ${OMIT_FRAME_POINTER} -ffast-math"
+			OPTIMIZATION="-O3 -march=native ${OMIT_FRAME_POINTER} -ffast-math"
 			OPTIMIZATION_FULL="-fmove-all-movables -freduce-all-givs \
 				-fbranch-count-reg -fforce-addr -fforce-mem"
 			;;
 		[456789].*)
-			OPTIMIZATION="-O3 -fomit-frame-pointer -ffast-math"
+			OPTIMIZATION="-O3 -march=native -fomit-frame-pointer -ffast-math"
 			OPTIMIZATION_FULL="-fbranch-count-reg -fforce-addr"
 			;;
 		*)
 			# default
-			OPTIMIZATION="-O3 ${OMIT_FRAME_POINTER} -ffast-math \
+			OPTIMIZATION="-O3 -march=native ${OMIT_FRAME_POINTER} -ffast-math \
 				-funroll-loops"
 			OPTIMIZATION_FULL="-fbranch-count-reg -fforce-addr"
 			;;
@@ -974,10 +974,10 @@ if test "x$HAVE_GCC" = "xyes" -o "x$HAVE_CLANG" = "xyes"; then
 	if test "x${HAVE_CLANG}" = "xyes"; then
 		case "${CLANG_VERSION}" in
 		3.[89]*|[45].*)
-			OPTIMIZATION="-Ofast"
+			OPTIMIZATION="-Ofast -march=native"
 			;;
 		*)
-			OPTIMIZATION="-O3"
+			OPTIMIZATION="-O3 -march=native"
 			;;
 		esac
 
