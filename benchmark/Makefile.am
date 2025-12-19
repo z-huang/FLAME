@@ -2,9 +2,13 @@
 
 include $(top_srcdir)/Makefile.am.global
 
-bin_PROGRAMS = benchmark
+bin_PROGRAMS = lame lame1 lame2 lame_fast lame_batch
 
-benchmark_SOURCES = main.cpp
+lame_SOURCES = lame.cpp
+lame1_SOURCES = lame1.cpp
+lame2_SOURCES = lame2.c
+lame_fast_SOURCES = lame_fast.cpp
+lame_batch_SOURCES = lame_batch.c
 
 INCLUDES = -I$(top_srcdir)/include
 

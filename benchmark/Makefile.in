@@ -90,7 +90,8 @@ PRE_UNINSTALL = :
 POST_UNINSTALL = :
 build_triplet = @build@
 host_triplet = @host@
-bin_PROGRAMS = benchmark$(EXEEXT)
+bin_PROGRAMS = lame$(EXEEXT) lame1$(EXEEXT) lame2$(EXEEXT) \
+	lame_fast$(EXEEXT) lame_batch$(EXEEXT)
 subdir = benchmark
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
 am__aclocal_m4_deps = $(top_srcdir)/acinclude.m4 \
@@ -104,14 +105,30 @@ CONFIG_CLEAN_FILES =
 CONFIG_CLEAN_VPATH_FILES =
 am__installdirs = "$(DESTDIR)$(bindir)"
 PROGRAMS = $(bin_PROGRAMS)
-am_benchmark_OBJECTS = main.$(OBJEXT)
-benchmark_OBJECTS = $(am_benchmark_OBJECTS)
-benchmark_LDADD = $(LDADD)
-benchmark_DEPENDENCIES = $(top_builddir)/libmp3lame/libmp3lame.la
+am_lame_OBJECTS = lame.$(OBJEXT)
+lame_OBJECTS = $(am_lame_OBJECTS)
+lame_LDADD = $(LDADD)
+lame_DEPENDENCIES = $(top_builddir)/libmp3lame/libmp3lame.la
 AM_V_lt = $(am__v_lt_@AM_V@)
 am__v_lt_ = $(am__v_lt_@AM_DEFAULT_V@)
 am__v_lt_0 = --silent
 am__v_lt_1 = 
+am_lame1_OBJECTS = lame1.$(OBJEXT)
+lame1_OBJECTS = $(am_lame1_OBJECTS)
+lame1_LDADD = $(LDADD)
+lame1_DEPENDENCIES = $(top_builddir)/libmp3lame/libmp3lame.la
+am_lame2_OBJECTS = lame2.$(OBJEXT)
+lame2_OBJECTS = $(am_lame2_OBJECTS)
+lame2_LDADD = $(LDADD)
+lame2_DEPENDENCIES = $(top_builddir)/libmp3lame/libmp3lame.la
+am_lame_batch_OBJECTS = lame_batch.$(OBJEXT)
+lame_batch_OBJECTS = $(am_lame_batch_OBJECTS)
+lame_batch_LDADD = $(LDADD)
+lame_batch_DEPENDENCIES = $(top_builddir)/libmp3lame/libmp3lame.la
+am_lame_fast_OBJECTS = lame_fast.$(OBJEXT)
+lame_fast_OBJECTS = $(am_lame_fast_OBJECTS)
+lame_fast_LDADD = $(LDADD)
+lame_fast_DEPENDENCIES = $(top_builddir)/libmp3lame/libmp3lame.la
 AM_V_P = $(am__v_P_@AM_V@)
 am__v_P_ = $(am__v_P_@AM_DEFAULT_V@)
 am__v_P_0 = false
@@ -127,8 +144,28 @@ am__v_at_1 =
 DEFAULT_INCLUDES = -I.@am__isrc@ -I$(top_builddir)
 depcomp = $(SHELL) $(top_srcdir)/depcomp
 am__maybe_remake_depfiles = depfiles
-am__depfiles_remade = ./$(DEPDIR)/main.Po
+am__depfiles_remade = ./$(DEPDIR)/lame.Po ./$(DEPDIR)/lame1.Po \
+	./$(DEPDIR)/lame2.Po ./$(DEPDIR)/lame_batch.Po \
+	./$(DEPDIR)/lame_fast.Po
 am__mv = mv -f
+COMPILE = $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) \
+	$(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS)
+LTCOMPILE = $(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) \
+	$(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) \
+	$(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) \
+	$(AM_CFLAGS) $(CFLAGS)
+AM_V_CC = $(am__v_CC_@AM_V@)
+am__v_CC_ = $(am__v_CC_@AM_DEFAULT_V@)
+am__v_CC_0 = @echo "  CC      " $@;
+am__v_CC_1 = 
+CCLD = $(CC)
+LINK = $(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) \
+	$(LIBTOOLFLAGS) --mode=link $(CCLD) $(AM_CFLAGS) $(CFLAGS) \
+	$(AM_LDFLAGS) $(LDFLAGS) -o $@
+AM_V_CCLD = $(am__v_CCLD_@AM_V@)
+am__v_CCLD_ = $(am__v_CCLD_@AM_DEFAULT_V@)
+am__v_CCLD_0 = @echo "  CCLD    " $@;
+am__v_CCLD_1 = 
 CXXCOMPILE = $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) \
 	$(AM_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS)
 LTCXXCOMPILE = $(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) \
@@ -147,8 +184,10 @@ AM_V_CXXLD = $(am__v_CXXLD_@AM_V@)
 am__v_CXXLD_ = $(am__v_CXXLD_@AM_DEFAULT_V@)
 am__v_CXXLD_0 = @echo "  CXXLD   " $@;
 am__v_CXXLD_1 = 
-SOURCES = $(benchmark_SOURCES)
-DIST_SOURCES = $(benchmark_SOURCES)
+SOURCES = $(lame_SOURCES) $(lame1_SOURCES) $(lame2_SOURCES) \
+	$(lame_batch_SOURCES) $(lame_fast_SOURCES)
+DIST_SOURCES = $(lame_SOURCES) $(lame1_SOURCES) $(lame2_SOURCES) \
+	$(lame_batch_SOURCES) $(lame_fast_SOURCES)
 am__can_run_installinfo = \
   case $$AM_UPDATE_INFO_DIR in \
     n|no|NO) false;; \
@@ -330,14 +369,18 @@ top_build_prefix = @top_build_prefix@
 top_builddir = @top_builddir@
 top_srcdir = @top_srcdir@
 AUTOMAKE_OPTIONS = 1.15 foreign
-benchmark_SOURCES = main.cpp
+lame_SOURCES = lame.cpp
+lame1_SOURCES = lame1.cpp
+lame2_SOURCES = lame2.c
+lame_fast_SOURCES = lame_fast.cpp
+lame_batch_SOURCES = lame_batch.c
 
 # If C++ compiler is needed, ensure CXX is set
 AM_CPPFLAGS = $(INCLUDES)
 all: all-am
 
 .SUFFIXES:
-.SUFFIXES: .cpp .lo .o .obj
+.SUFFIXES: .c .cpp .lo .o .obj
 $(srcdir)/Makefile.in: @MAINTAINER_MODE_TRUE@ $(srcdir)/Makefile.am $(top_srcdir)/Makefile.am.global $(am__configure_deps)
 	@for dep in $?; do \
 	  case '$(am__configure_deps)' in \
@@ -418,9 +461,25 @@ clean-binPROGRAMS:
 	echo " rm -f" $$list; \
 	rm -f $$list
 
-benchmark$(EXEEXT): $(benchmark_OBJECTS) $(benchmark_DEPENDENCIES) $(EXTRA_benchmark_DEPENDENCIES) 
-	@rm -f benchmark$(EXEEXT)
-	$(AM_V_CXXLD)$(CXXLINK) $(benchmark_OBJECTS) $(benchmark_LDADD) $(LIBS)
+lame$(EXEEXT): $(lame_OBJECTS) $(lame_DEPENDENCIES) $(EXTRA_lame_DEPENDENCIES) 
+	@rm -f lame$(EXEEXT)
+	$(AM_V_CXXLD)$(CXXLINK) $(lame_OBJECTS) $(lame_LDADD) $(LIBS)
+
+lame1$(EXEEXT): $(lame1_OBJECTS) $(lame1_DEPENDENCIES) $(EXTRA_lame1_DEPENDENCIES) 
+	@rm -f lame1$(EXEEXT)
+	$(AM_V_CXXLD)$(CXXLINK) $(lame1_OBJECTS) $(lame1_LDADD) $(LIBS)
+
+lame2$(EXEEXT): $(lame2_OBJECTS) $(lame2_DEPENDENCIES) $(EXTRA_lame2_DEPENDENCIES) 
+	@rm -f lame2$(EXEEXT)
+	$(AM_V_CCLD)$(LINK) $(lame2_OBJECTS) $(lame2_LDADD) $(LIBS)
+
+lame_batch$(EXEEXT): $(lame_batch_OBJECTS) $(lame_batch_DEPENDENCIES) $(EXTRA_lame_batch_DEPENDENCIES) 
+	@rm -f lame_batch$(EXEEXT)
+	$(AM_V_CCLD)$(LINK) $(lame_batch_OBJECTS) $(lame_batch_LDADD) $(LIBS)
+
+lame_fast$(EXEEXT): $(lame_fast_OBJECTS) $(lame_fast_DEPENDENCIES) $(EXTRA_lame_fast_DEPENDENCIES) 
+	@rm -f lame_fast$(EXEEXT)
+	$(AM_V_CXXLD)$(CXXLINK) $(lame_fast_OBJECTS) $(lame_fast_LDADD) $(LIBS)
 
 mostlyclean-compile:
 	-rm -f *.$(OBJEXT)
@@ -428,13 +487,38 @@ mostlyclean-compile:
 distclean-compile:
 	-rm -f *.tab.c
 
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/main.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/lame.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/lame1.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/lame2.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/lame_batch.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/lame_fast.Po@am__quote@ # am--include-marker
 
 $(am__depfiles_remade):
 	@$(MKDIR_P) $(@D)
 	@echo '# dummy' >$@-t && $(am__mv) $@-t $@
 
 am--depfiles: $(am__depfiles_remade)
+
+.c.o:
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(COMPILE) -MT $@ -MD -MP -MF $(DEPDIR)/$*.Tpo -c -o $@ $<
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/$*.Tpo $(DEPDIR)/$*.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='$<' object='$@' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(COMPILE) -c -o $@ $<
+
+.c.obj:
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(COMPILE) -MT $@ -MD -MP -MF $(DEPDIR)/$*.Tpo -c -o $@ `$(CYGPATH_W) '$<'`
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/$*.Tpo $(DEPDIR)/$*.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='$<' object='$@' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(COMPILE) -c -o $@ `$(CYGPATH_W) '$<'`
+
+.c.lo:
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(LTCOMPILE) -MT $@ -MD -MP -MF $(DEPDIR)/$*.Tpo -c -o $@ $<
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/$*.Tpo $(DEPDIR)/$*.Plo
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='$<' object='$@' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LTCOMPILE) -c -o $@ $<
 
 .cpp.o:
 @am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXXCOMPILE) -MT $@ -MD -MP -MF $(DEPDIR)/$*.Tpo -c -o $@ $<
@@ -589,7 +673,11 @@ clean: clean-am
 clean-am: clean-binPROGRAMS clean-generic clean-libtool mostlyclean-am
 
 distclean: distclean-am
-		-rm -f ./$(DEPDIR)/main.Po
+		-rm -f ./$(DEPDIR)/lame.Po
+	-rm -f ./$(DEPDIR)/lame1.Po
+	-rm -f ./$(DEPDIR)/lame2.Po
+	-rm -f ./$(DEPDIR)/lame_batch.Po
+	-rm -f ./$(DEPDIR)/lame_fast.Po
 	-rm -f Makefile
 distclean-am: clean-am distclean-compile distclean-generic \
 	distclean-tags
@@ -635,7 +723,11 @@ install-ps-am:
 installcheck-am:
 
 maintainer-clean: maintainer-clean-am
-		-rm -f ./$(DEPDIR)/main.Po
+		-rm -f ./$(DEPDIR)/lame.Po
+	-rm -f ./$(DEPDIR)/lame1.Po
+	-rm -f ./$(DEPDIR)/lame2.Po
+	-rm -f ./$(DEPDIR)/lame_batch.Po
+	-rm -f ./$(DEPDIR)/lame_fast.Po
 	-rm -f Makefile
 maintainer-clean-am: distclean-am maintainer-clean-generic
 
